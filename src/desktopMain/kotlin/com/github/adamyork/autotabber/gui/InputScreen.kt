@@ -14,6 +14,7 @@ import com.github.adamyork.autotabber.common.data.Tuning
 import com.github.adamyork.autotabber.gui.component.DropdownPickerUi
 import com.github.adamyork.autotabber.gui.component.ErrorDialogUi
 import com.github.adamyork.autotabber.gui.component.PanelUi
+import com.github.adamyork.autotabber.gui.component.SecondaryButtonUi
 import com.github.adamyork.autotabber.gui.component.TuningPickersUi
 import com.github.adamyork.autotabber.gui.data.AnalysisHints
 import com.github.adamyork.autotabber.gui.data.AudioFileDetails
@@ -32,6 +33,7 @@ class InputScreen @Inject constructor(
     private val tuningPickersUi: TuningPickersUi,
     private val dropdownPickerUi: DropdownPickerUi,
     private val panelUi: PanelUi,
+    private val secondaryButtonUi: SecondaryButtonUi,
     private val errorDialogUi: ErrorDialogUi
 ) {
     @Composable
@@ -137,7 +139,8 @@ class InputScreen @Inject constructor(
                     horizontalArrangement = Arrangement.spacedBy(16.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    OutlinedButton(
+                    secondaryButtonUi.Build(
+                        text = "Choose WAV File...",
                         onClick = {
                             val pickedPath = openWavFilePicker()
                             if (pickedPath != null) {
@@ -153,9 +156,7 @@ class InputScreen @Inject constructor(
                                 logger.info { "Audio file selection cancelled" }
                             }
                         }
-                    ) {
-                        Text("Choose WAV File...")
-                    }
+                    )
 
                     Text(
                         text = selectedFilePath?.let { File(it).name } ?: "No file selected",

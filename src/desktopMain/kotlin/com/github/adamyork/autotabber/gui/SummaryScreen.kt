@@ -7,7 +7,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -19,7 +18,9 @@ import androidx.compose.ui.unit.dp
 import com.github.adamyork.autotabber.common.data.OutputFormat
 import com.github.adamyork.autotabber.common.data.Song
 import com.github.adamyork.autotabber.common.data.Tuning
+import com.github.adamyork.autotabber.gui.component.InfoDialogUi
 import com.github.adamyork.autotabber.gui.component.PanelUi
+import com.github.adamyork.autotabber.gui.component.SecondaryButtonUi
 import com.github.adamyork.autotabber.gui.component.TreeNodeUi
 import com.github.adamyork.autotabber.service.OutputService
 import com.github.adamyork.autotabber.service.SongService
@@ -35,12 +36,15 @@ class SummaryScreen @Inject constructor(
     private val outputServices: Set<OutputService>,
     private val songService: SongService,
     private val treeNodeUi: TreeNodeUi,
-    private val panelUi: PanelUi
+    private val panelUi: PanelUi,
+    private val infoDialogUi: InfoDialogUi,
+    private val secondaryButtonUi: SecondaryButtonUi
 ) {
     @Composable
     fun Content(song: Song, tuning: Tuning, onTabAnother: () -> Unit) {
         val fileName = remember(song.sourceFilePath) { File(song.sourceFilePath).name }
         var savedStatus by remember { mutableStateOf<String?>(null) }
+        var savedDialog by remember { mutableStateOf<String?>(null) }
         var outputFormat by remember { mutableStateOf(OutputFormat.MUSICXML) }
         val mapped = remember(song, tuning) { songService.tabNotes(song, tuning) }
         val barCount = song.sections.sumOf { it.bars.size }
@@ -73,14 +77,13 @@ class SummaryScreen @Inject constructor(
                         )
                     }
 
-                    OutlinedButton(
+                    secondaryButtonUi.Build(
+                        text = "Tab another",
                         onClick = {
                             logger.info { "Tab another requested, returning to the input screen" }
                             onTabAnother()
                         }
-                    ) {
-                        Text("Tab another")
-                    }
+                    )
 
                     Button(
                         onClick = {
@@ -89,7 +92,7 @@ class SummaryScreen @Inject constructor(
                             if (destination != null) {
                                 savedStatus = try {
                                     outputServices.first { it.format == outputFormat }.write(song, tuning, destination)
-                                    "Saved to ${destination.absolutePath}"
+                                    "Saved to ${destination.absolutePath}".also { savedDialog = it }
                                 } catch (e: Exception) {
                                     logger.error(e) { "Could not save ${destination.absolutePath}" }
                                     "Could not save: ${e.message}"
@@ -201,6 +204,14 @@ class SummaryScreen @Inject constructor(
                     }
                 }
             }
+        }
+
+        savedDialog?.let { message ->
+            infoDialogUi.Build(
+                title = "Save successful",
+                message = message,
+                onDismiss = { savedDialog = null }
+            )
         }
     }
 
