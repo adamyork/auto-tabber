@@ -1,3 +1,5 @@
 .gradle/
 .idea/
+audio/
+docs/
 build/

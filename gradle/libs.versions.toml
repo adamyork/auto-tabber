@@ -4,6 +4,7 @@ kotlin = "2.4.21"
 compose = "1.12.2"
 kotlinInject = "0.9.0"
 kotlinLogging = "8.0.6"
+slf4j = "2.0.17"
 ktor = "3.6.1"
 kaml = "0.104.0"
 kotlinxDatetime = "0.8.0"
@@ -14,6 +15,7 @@ ksp = "2.3.10"
 kotlinxBrowser = "0.5.0"
 agp = "9.3.3"
 junit = "4.13.2"
+tarsosDsp = "2.5"
 
 [libraries]
 junit = { group = "junit", name = "junit", version.ref = "junit" }
@@ -27,9 +29,12 @@ kotlinx-browser = { group = "org.jetbrains.kotlinx", name = "kotlinx-browser", v
 kotlin-inject-runtime = { group = "me.tatarka.inject", name = "kotlin-inject-runtime", version.ref = "kotlinInject" }
 kotlin-inject-compiler = { group = "me.tatarka.inject", name = "kotlin-inject-compiler-ksp", version.ref = "kotlinInject" }
 kotlin-logging = { group = "io.github.oshai", name = "kotlin-logging", version.ref = "kotlinLogging" }
+slf4j-simple = { group = "org.slf4j", name = "slf4j-simple", version.ref = "slf4j" }
 ktor-client-core = { group = "io.ktor", name = "ktor-client-core", version.ref = "ktor" }
 ktor-client-js = { group = "io.ktor", name = "ktor-client-js", version.ref = "ktor" }
 ktor-client-okhttp = { group = "io.ktor", name = "ktor-client-okhttp", version.ref = "ktor" }
+tarsos-core = { group = "be.tarsos.dsp", name = "core", version.ref = "tarsosDsp" }
+tarsos-jvm = { group = "be.tarsos.dsp", name = "jvm", version.ref = "tarsosDsp" }
 kaml = { group = "com.charleskorn.kaml", name = "kaml", version.ref = "kaml" }
 
 # Compose Multiplatform
